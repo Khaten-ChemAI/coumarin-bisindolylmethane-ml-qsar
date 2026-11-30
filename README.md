@@ -2,72 +2,186 @@
 
 ### Structure–Activity Relationships and Machine-Learning-Guided Insights
 
-## Project Overview
+![Project Status](https://img.shields.io/badge/Status-In%20Progress-orange)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![RDKit](https://img.shields.io/badge/Cheminformatics-RDKit-green)
+![Machine Learning](https://img.shields.io/badge/Domain-Machine%20Learning-purple)
 
-This repository contains the computational workflow for quantitative structure–activity relationship (QSAR) modeling and machine learning-based analysis of Coumarin-Bis(indolyl)methane derivatives investigated as potential α-glucosidase inhibitors.
+## 1. Project Overview
 
-The project integrates molecular representation, cheminformatics, molecular descriptor calculation, feature engineering, and supervised machine learning to investigate relationships between molecular structures and biological activity.
+This repository contains the cheminformatics and machine learning workflow developed to investigate the structure–activity relationships of Coumarin-Bis(indolyl)methane derivatives as potential α-amylase and α-glucosidase inhibitors.
 
-The primary objective is to develop interpretable and reproducible QSAR models, evaluate their predictive performance, and explore the molecular features influencing biological activity.
+The project integrates molecular structure representation, molecular descriptor calculation, feature engineering, and supervised machine learning techniques to explore relationships between chemical structures and biological activity.
 
-## Research Objectives
+The primary goal is to develop interpretable and reproducible quantitative structure–activity relationship (QSAR) models, evaluate their predictive performance, and identify molecular features associated with biological activity.
 
-- Curate and standardize experimental biological activity datasets.
+## 2. Research Objectives
 
+- Curate and preprocess experimental biological activity datasets.
+- Standardize molecular structures and chemical representations.
 - Generate molecular descriptors and fingerprints using RDKit.
-
-- Investigate structure-activity relationships.
-
+- Investigate molecular similarities and structure–activity relationships.
 - Develop machine learning-based QSAR regression models.
-
 - Evaluate model robustness and predictive performance.
+- Investigate molecular feature importance and applicability domain.
+- Explore machine-learning-guided insights for inhibitor design.
 
-- Investigate applicability domain and molecular feature importance.
+## 3. Computational Workflow
 
-## Initial source audit
+The overall computational workflow consists of the following stages:
 
-- ChEMBL export: 106 records and 48 columns.
-- Target ID in the export: CHEMBL4357 (Alpha-glucosidase MAL62).
-- Assay organism in the export: *Saccharomyces cerevisiae*.
-- Endpoint types present: IC50, logIC50, Ki, Inhibition, and Activity.
-- The existing notebook reports 44 logIC50 records and 16 retained conventional IC50 observations.
-- These are 60 activity observations representing 58 unique ChEMBL molecules before downstream structure/QSAR filtering.
-- The external workbook contains 13 compounds: K1–K6, K1I–K6I, and Indole.
+1. Biological activity data collection and curation.
+2. Molecular structure standardization and quality control.
+3. Molecular descriptor and fingerprint generation.
+4. Exploratory data analysis and molecular similarity analysis.
+5. Feature engineering and selection.
+6. QSAR model development.
+7. Model validation and performance evaluation.
+8. Molecular interpretation and applicability-domain assessment.
 
-These counts describe the supplied files and the saved notebook outputs. They are not a claim that the model is validated.
-Endpoint conventions, duplicate handling, assay comparability, structure standardization, and all model metrics must be
-reproduced from a clean kernel before publication.
+## 4. Dataset Description
 
-## Repository layout
+### ChEMBL Bioactivity Dataset
+
+The initial bioactivity dataset was retrieved from ChEMBL.
+
+- Target ChEMBL ID: CHEMBL4357
+- Target: Alpha-glucosidase MAL62
+- Organism: *Saccharomyces cerevisiae*
+- Biological activity endpoint: IC50 / logIC50
+
+The raw ChEMBL export contains multiple activity records and endpoint types. Data curation and endpoint harmonization are performed before QSAR model development.
+
+### Synthesized Compounds Dataset
+
+An independent dataset containing 13 synthesized and reference compounds is included in the original research workflow.
+
+This dataset comprises Coumarin derivatives, Coumarin-Indole hybrids, and an indole reference compound.
+
+The synthesized compounds are intended for independent model evaluation, subject to verification of molecular structures, activity units, and endpoint comparability.
+
+**Note:** The currently reconstructed and audited dataset focuses on alpha-glucosidase. The alpha-amylase modeling workflow will be documented when its corresponding curated dataset and analysis are incorporated.
+
+## 5. Molecular Representation and Descriptor Generation
+
+RDKit is used for molecular structure processing and cheminformatics calculations.
+
+The molecular representation workflow includes:
+
+- SMILES parsing and molecular validation.
+- Molecular structure standardization.
+- Molecular descriptor calculation.
+- Morgan fingerprint generation.
+- Molecular similarity analysis using Tanimoto coefficients.
+- Principal Component Analysis (PCA) for molecular space visualization.
+
+## 6. QSAR and Machine Learning
+
+The machine learning workflow focuses on regression-based prediction of biological activity.
+
+The models and methods evaluated will be documented according to their actual implementation, including:
+
+- Random Forest Regression.
+- Support Vector Regression.
+- Other regression algorithms where implemented and justified.
+
+Model development includes data preprocessing, feature selection, hyperparameter optimization, and reproducible training procedures.
+
+## 7. Model Validation and Evaluation
+
+Model performance and robustness are assessed using appropriate validation strategies.
+
+The validation framework includes:
+
+- Training and test-set evaluation.
+- Cross-validation.
+- Nested cross-validation.
+- External validation using independent compounds.
+- Y-randomization testing.
+- Applicability-domain analysis.
+
+Model performance will be reported using appropriate statistical parameters, including:
+
+- Coefficient of determination (R²).
+- Root Mean Square Error (RMSE).
+- Mean Absolute Error (MAE).
+
+Validation results will be reported separately to distinguish internal model performance from external predictive capability.
+
+## 8. Computational Tools and Technologies
+
+| Tool / Library | Application |
+|---|---|
+| Python | Computational programming |
+| RDKit | Cheminformatics and molecular descriptors |
+| Pandas | Dataset processing |
+| NumPy | Numerical computation |
+| Scikit-learn | Machine learning and model validation |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Jupyter Notebook | Interactive computational workflow |
+
+## 9. Repository Structure
 
 ```text
-coumarin-qsar-ml/
+coumarin-bisindolylmethane-ml-qsar/
+│
 ├── data/
-│   ├── raw/                 # local-only source datasets (git-ignored)
+│   ├── raw/
 │   └── processed/
+│
 ├── notebooks/
-│   ├── archive/             # unchanged original notebook
-│   └── 01_data_source_audit.ipynb
-├── src/                     # reusable Python modules (to be added)
+│   ├── archive/
+│   ├── 01_data_source_audit.ipynb
+│   ├── 02_structure_standardization.ipynb
+│   ├── 03_descriptor_generation.ipynb
+│   ├── 04_qsar_modeling.ipynb
+│   ├── 05_model_validation.ipynb
+│   ├── 06_model_interpretation.ipynb
+│   └── 07_publication_results.ipynb
+│
+├── src/
+│
 ├── results/
 │   ├── figures/
 │   └── metrics/
+│
 ├── reports/
 │   └── initial_data_audit.md
+│
 ├── requirements.txt
 ├── .gitignore
-└── LICENSE                  # add only after choosing a license
+└── README.md
 ```
 
-## Environment
+## 10. Installation and Environment Setup
 
-Recommended: Python 3.10 or 3.11 in a dedicated environment.
+Clone the repository:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
+git clone https://github.com/Khaten-ChemAI/coumarin-bisindolylmethane-ml-qsar.git
+
+cd coumarin-bisindolylmethane-ml-qsar
+```
+
+Create a Python environment:
+
+```bash
+conda create -n coumarin-qsar python=3.11 -y
+
+conda activate coumarin-qsar
+```
+
+Install the required packages:
+
+```bash
 pip install -r requirements.txt
+```
+
+For RDKit, if needed:
+
+```bash
+conda install -c conda-forge rdkit
 ```
 
 Launch Jupyter:
@@ -76,18 +190,33 @@ Launch Jupyter:
 jupyter lab
 ```
 
-## Scientific and reproducibility policy
+## 11. Project Status
 
-1. Preserve raw observations and original source metadata.
-2. Do not mix IC50, Ki, percentage inhibition, and qualitative Activity records as if they were the same endpoint.
-3. Record unit conversions and the exact pIC50 convention used.
-4. Keep the 13 synthesized compounds as an independent external set; never use them for training or hyperparameter selection.
-5. Report training, cross-validation, and external-test performance separately.
-6. Include applicability-domain and uncertainty limitations.
-7. Re-run notebooks from a clean kernel and verify outputs before release.
+**Current stage: Data audit and QSAR workflow reconstruction.**
 
-## Current limitation
+The initial ChEMBL data audit and original Jupyter workflow have been archived. The computational pipeline is being reorganized into reproducible notebooks.
 
-The original notebook contains saved results and extensive analysis, but its outputs alone do not establish reproducibility.
-The next phase is to reconstruct the data curation and modeling pipeline from the raw files, validate every transformation,
-and then split the original workflow into focused notebooks.
+Further model validation, molecular interpretation, and publication-ready results will be incorporated as the workflow progresses.
+
+## 12. Scientific Reproducibility
+
+This project emphasizes:
+
+- Transparent data curation.
+- Reproducible computational procedures.
+- Appropriate endpoint harmonization.
+- Independent model validation.
+- Honest reporting of predictive limitations.
+- Scientifically interpretable QSAR models.
+
+## 13. Acknowledgements and References
+
+The computational workflow utilizes publicly available cheminformatics and machine learning resources, including ChEMBL, RDKit, and Scikit-learn.
+
+Relevant literature, database references, and software citations will be added as the project is finalized.
+
+---
+
+**Author:** Khatendra Reang  
+**Research Area:** Cheminformatics | QSAR | Machine Learning | Computational Drug Discovery  
+**Affiliation:** Department of Chemistry, VNIT Nagpur, India
