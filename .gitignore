@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Jupyter temporary files
+*.nbconvert.ipynb
+
+# Local/raw research data — do not publish without permission
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+
+# Generated model artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
