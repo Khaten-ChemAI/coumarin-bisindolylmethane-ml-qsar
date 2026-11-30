@@ -1,6 +1,6 @@
 # Coumarin-Bis(indolyl)methane Inhibitors of α-Amylase and α-Glucosidase
 
-### Structure–Activity Relationships and Machine-Learning-Guided Insights
+### Structure-Activity Relationships and Machine-Learning-Guided Insights
 
 ![Project Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
@@ -13,14 +13,14 @@ This repository contains the cheminformatics and machine learning workflow devel
 
 The project integrates molecular structure representation, molecular descriptor calculation, feature engineering, and supervised machine learning techniques to explore relationships between chemical structures and biological activity.
 
-The primary goal is to develop interpretable and reproducible quantitative structure–activity relationship (QSAR) models, evaluate their predictive performance, and identify molecular features associated with biological activity.
+The primary goal is to develop interpretable and reproducible quantitative structure-activity relationship (QSAR) models, evaluate their predictive performance, and identify molecular features associated with biological activity.
 
 ## 2. Research Objectives
 
 - Curate and preprocess experimental biological activity datasets.
 - Standardize molecular structures and chemical representations.
 - Generate molecular descriptors and fingerprints using RDKit.
-- Investigate molecular similarities and structure–activity relationships.
+- Investigate molecular similarities and structure-activity relationships.
 - Develop machine learning-based QSAR regression models.
 - Evaluate model robustness and predictive performance.
 - Investigate molecular feature importance and applicability domain.
@@ -217,6 +217,22 @@ Relevant literature, database references, and software citations will be added a
 
 ---
 
-**Author:** Khatendra Reang  
-**Research Area:** Cheminformatics | QSAR | Machine Learning | Computational Drug Discovery  
-**Affiliation:** Department of Chemistry, VNIT Nagpur, India
+## Authors and Affiliations
+
+**Khatendra T. Reang**¹, **Saurav D. Sattarker**², **Delicia Avilla Barretto**², **Katharigatta N. Venugopala**³˒⁴˒*, **Susanta K. Nayak**¹˒*
+
+### Affiliations
+
+¹ Department of Chemistry, Visvesvaraya National Institute of Technology (VNIT), Nagpur 440010, Maharashtra, India.
+
+² School of Chemical Sciences, Goa University, Taleigao plateau, Panaji, 403206, Goa, India.
+
+³ Department of Pharmaceutical Sciences, College of Clinical Pharmacy, King Faisal University, Al-Asha 31982, Kingdom of Saudi Arabia.
+
+⁴ Department of Biotechnology and Food Science, Faculty of Applied Sciences, Durban University of Technology, Durban 4000, South Africa.
+
+*Corresponding authors (as indicated in the manuscript).
+
+### Acknowledgenment
+
+### References
