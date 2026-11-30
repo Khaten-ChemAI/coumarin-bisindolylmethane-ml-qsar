@@ -1,8 +1,8 @@
-# Coumarin QSAR Machine Learning
+# Coumarin-Bis(indolyl)methane Inhibitors of α-Amylase and α-Glucosidase
 
-A reproducible cheminformatics and QSAR workflow for studying alpha-glucosidase activity of coumarin-related compounds.
+### Structure–Activity Relationships and Machine-Learning-Guided Insights
 
-## Project status
+## Project Overview
 
 **In progress — data audit and workflow reconstruction.**
 
