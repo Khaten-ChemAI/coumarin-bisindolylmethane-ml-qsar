@@ -16,7 +16,7 @@ The primary objective is to develop interpretable and reproducible QSAR models, 
 
 - Generate molecular descriptors and fingerprints using RDKit.
 
-- Investigate structure–activity relationships.
+- Investigate structure-activity relationships.
 
 - Develop machine learning-based QSAR regression models.
 
