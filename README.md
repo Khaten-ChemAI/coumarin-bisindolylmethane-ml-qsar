@@ -4,21 +4,25 @@
 
 ## Project Overview
 
-**In progress — data audit and workflow reconstruction.**
+This repository contains the computational workflow for quantitative structure–activity relationship (QSAR) modeling and machine learning-based analysis of Coumarin-Bis(indolyl)methane derivatives investigated as potential α-glucosidase inhibitors.
 
-This repository is being organized from an existing Jupyter workflow. The original notebook is preserved unchanged in
-`notebooks/archive/01_raw_audit_original.ipynb`. New, smaller notebooks will be developed only after each stage is
-reviewed and reproducible.
+The project integrates molecular representation, cheminformatics, molecular descriptor calculation, feature engineering, and supervised machine learning to investigate relationships between molecular structures and biological activity.
 
-## Current datasets
+The primary objective is to develop interpretable and reproducible QSAR models, evaluate their predictive performance, and explore the molecular features influencing biological activity.
 
-Place the source files locally in `data/raw/`:
+## Research Objectives
 
-- `CHEMBL4357_RAW.csv` — ChEMBL activity export for target CHEMBL4357.
-- `Synthesized Compounds For Anti-Diabetic.xlsx` — 13 synthesized/reference compounds with IC50 values in µM.
+- Curate and standardize experimental biological activity datasets.
 
-The raw data files are intentionally excluded from Git by `.gitignore` until redistribution rights, publication timing,
-and confidentiality are confirmed. Do not commit unpublished experimental data to a public repository without approval.
+- Generate molecular descriptors and fingerprints using RDKit.
+
+- Investigate structure–activity relationships.
+
+- Develop machine learning-based QSAR regression models.
+
+- Evaluate model robustness and predictive performance.
+
+- Investigate applicability domain and molecular feature importance.
 
 ## Initial source audit
 
