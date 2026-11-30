@@ -209,7 +209,7 @@ This project emphasizes:
 - Honest reporting of predictive limitations.
 - Scientifically interpretable QSAR models.
 
-## Authors and Affiliations
+## 13. Authors and Affiliations
 
 **Khatendra T. Reang**¹, **Saurav D. Sattarker**², **Delicia Avilla Barretto**², **Katharigatta N. Venugopala**³˒⁴˒*, **Susanta K. Nayak**¹˒*
 
@@ -225,8 +225,8 @@ This project emphasizes:
 
 *Corresponding authors (as indicated in the manuscript).
 
-### Acknowledgenment
+### 14. Acknowledgement
 
 The computational workflow utilizes publicly available cheminformatics and machine learning resources, including ChEMBL, RDKit, and Scikit-learn.
 
-### References
+### 15. References
