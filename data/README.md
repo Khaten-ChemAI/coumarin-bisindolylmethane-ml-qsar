@@ -104,5 +104,3 @@ The required Python environment and package dependencies are documented in the r
 ## 8. Scope and Limitations
 
 The currently reconstructed and audited modelling workflow focuses on alpha-glucosidase activity.
-
-The alpha-amylase modelling workflow will be documented separately when its corresponding curated dataset and analysis are incorporated.
