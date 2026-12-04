@@ -1,89 +1,88 @@
-# Coumarin QSAR Machine Learning
+# Coumarin-Bis(indolyl)methane QSAR and Machine Learning
 
-A reproducible cheminformatics and QSAR workflow for studying alpha-glucosidase activity of coumarin-related compounds.
+A cheminformatics and quantitative structure–activity relationship (QSAR)
+workflow for investigating alpha-glucosidase activity of coumarin-related
+compounds, including coumarin-bis(indolyl)methane derivatives.
 
 ## Project status
 
-**In progress — data audit and workflow reconstruction.**
+The main data-curation and QSAR analysis workflow is implemented in
+`notebooks/02_data_curation.ipynb`. The notebook includes molecular
+descriptor generation and filtering, Random Forest modelling, internal
+validation, independent external evaluation, applicability-domain analysis,
+Y-randomization, diagnostics, and manuscript-oriented outputs.
 
-This repository is being organized from an existing Jupyter workflow. The original notebook is preserved unchanged in
-`notebooks/archive/01_raw_audit_original.ipynb`. New, smaller notebooks will be developed only after each stage is
-reviewed and reproducible.
+The notebook contains saved execution outputs. A clean-kernel rerun from
+the original source data should still be performed before claiming complete
+end-to-end reproducibility.
 
-## Current datasets
+## Dataset and data availability
 
-Place the source files locally in `data/raw/`:
+The analysis uses a ChEMBL activity export associated with target
+CHEMBL4357 and a separate set of 13 synthesized/reference compounds.
 
-- `CHEMBL4357_RAW.csv` — ChEMBL activity export for target CHEMBL4357.
-- `Synthesized Compounds For Anti-Diabetic.xlsx` — 13 synthesized/reference compounds with IC50 values in µM.
+The source datasets are kept locally and are excluded from Git by
+`.gitignore`. They are not redistributed in this repository. Users wishing
+to reproduce the analysis must obtain the relevant source data and confirm
+that they have permission to use it.
 
-The raw data files are intentionally excluded from Git by `.gitignore` until redistribution rights, publication timing,
-and confidentiality are confirmed. Do not commit unpublished experimental data to a public repository without approval.
+The synthesized compounds are treated as an independent external test set,
+not as part of model training or hyperparameter selection.
 
-## Initial source audit
+## Workflow
 
-- ChEMBL export: 106 records and 48 columns.
-- Target ID in the export: CHEMBL4357 (Alpha-glucosidase MAL62).
-- Assay organism in the export: *Saccharomyces cerevisiae*.
-- Endpoint types present: IC50, logIC50, Ki, Inhibition, and Activity.
-- The existing notebook reports 44 logIC50 records and 16 retained conventional IC50 observations.
-- These are 60 activity observations representing 58 unique ChEMBL molecules before downstream structure/QSAR filtering.
-- The external workbook contains 13 compounds: K1–K6, K1I–K6I, and Indole.
+The main notebook covers:
 
-These counts describe the supplied files and the saved notebook outputs. They are not a claim that the model is validated.
-Endpoint conventions, duplicate handling, assay comparability, structure standardization, and all model metrics must be
-reproduced from a clean kernel before publication.
+1. Source-data audit and activity-record curation.
+2. Endpoint harmonization and pIC50 preparation.
+3. Molecular structure standardization.
+4. Molecular descriptor calculation and filtering.
+5. Development and independent external dataset preparation.
+6. Random Forest QSAR modelling.
+7. Training, cross-validation, and external-test evaluation.
+8. Applicability-domain assessment.
+9. Residual diagnostics and descriptor-importance analysis.
+10. Y-randomization and final reporting outputs.
 
-## Repository layout
+## Model and validation
+
+The saved final model is a Random Forest regressor. Its recorded
+configuration includes 200 trees, `max_features=0.7`, and
+`random_state=42`.
+
+The current saved results show a substantial difference between training
+fit and validation performance. In particular, the external test-set
+R² is negative. This indicates limited predictive generalization to the
+independent synthesized-compound set.
+
+The model should therefore be interpreted as exploratory. The results
+should not be presented as evidence of a validated predictive model.
+
+Applicability-domain and Y-randomization analyses are included as
+additional validation diagnostics. Their limitations, including the small
+external test set, should be considered when interpreting the results.
+
+## Repository structure
 
 ```text
 coumarin-qsar-ml/
 ├── data/
-│   ├── raw/                 # local-only source datasets (git-ignored)
-│   └── processed/
+│   ├── raw/                 # Local source data; excluded from Git
+│   └── processed/           # Local processed data; excluded from Git
 ├── notebooks/
-│   ├── archive/             # unchanged original notebook
-│   └── 01_data_source_audit.ipynb
-├── src/                     # reusable Python modules (to be added)
+│   ├── 01_data_source_audit.ipynb
+│   ├── 01_raw_audit.ipynb
+│   ├── 02_data_curation.ipynb
+│   └── archive/
 ├── results/
 │   ├── figures/
-│   └── metrics/
+│   ├── tables/
+│   ├── models/
+│   └── diagnostics/
 ├── reports/
-│   └── initial_data_audit.md
+├── src/
+├── README.md
 ├── requirements.txt
-├── .gitignore
-└── LICENSE                  # add only after choosing a license
-```
+└── .gitignore
 
-## Environment
 
-Recommended: Python 3.10 or 3.11 in a dedicated environment.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Launch Jupyter:
-
-```bash
-jupyter lab
-```
-
-## Scientific and reproducibility policy
-
-1. Preserve raw observations and original source metadata.
-2. Do not mix IC50, Ki, percentage inhibition, and qualitative Activity records as if they were the same endpoint.
-3. Record unit conversions and the exact pIC50 convention used.
-4. Keep the 13 synthesized compounds as an independent external set; never use them for training or hyperparameter selection.
-5. Report training, cross-validation, and external-test performance separately.
-6. Include applicability-domain and uncertainty limitations.
-7. Re-run notebooks from a clean kernel and verify outputs before release.
-
-## Current limitation
-
-The original notebook contains saved results and extensive analysis, but its outputs alone do not establish reproducibility.
-The next phase is to reconstruct the data curation and modeling pipeline from the raw files, validate every transformation,
-and then split the original workflow into focused notebooks.

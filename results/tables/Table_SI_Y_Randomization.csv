@@ -1,0 +1,9 @@
+Parameter,Value
+Number of permutations,100.0
+Permutation-level observations,100.0
+Observed repeated-CV R²,0.12519287623587852
+Mean randomized R²,-0.37309875080791405
+SD randomized R²,0.12506214697892012
+Maximum randomized mean R²,-0.058905036328423005
+95th percentile randomized mean R²,-0.16834625179466856
+Empirical permutation probability,0.009900990099009901

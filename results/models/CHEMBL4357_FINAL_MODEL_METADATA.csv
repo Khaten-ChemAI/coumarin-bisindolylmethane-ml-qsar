@@ -1,0 +1,23 @@
+Parameter,Value
+Target,Alpha-glucosidase MAL62
+Target ChEMBL ID,CHEMBL4357
+Model,RandomForestRegressor
+Training compounds,58
+External compounds,13
+Descriptors,87
+n_estimators,200
+max_depth,None
+min_samples_leaf,2
+max_features,0.7
+random_state,42
+Training R2,0.8721806259077494
+Repeated 5-fold CV R2,0.12519287623587852
+Nested CV R2,0.1127
+External R2,-0.33035657018079645
+External RMSE,0.3692683492524803
+External MAE,0.29399909562303744
+AD threshold,12.309919060818464
+Inside AD,10
+Outside AD,3
+Y-randomization permutations,100
+Y-randomization empirical probability,0.009900990099009901

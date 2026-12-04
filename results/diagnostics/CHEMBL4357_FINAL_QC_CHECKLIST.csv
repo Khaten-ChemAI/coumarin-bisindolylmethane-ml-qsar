@@ -1,0 +1,20 @@
+QC_Item,Status
+Target identified,PASS
+Raw dataset preserved,PASS
+Activity endpoint curation completed,PASS
+IC50 unit normalization completed,PASS
+logIC50 convention documented,PASS
+Molecular structure validation completed,PASS
+Descriptor generation and QC completed,PASS
+External test set kept separate from model development,PASS
+Repeated 5-fold CV completed,PASS
+Nested CV results included,REVIEW
+Random Forest optimization completed,PASS
+Independent external validation completed,PASS
+Applicability-domain analysis completed,PASS
+External residual diagnostics completed,PASS
+Y-randomization completed,PASS
+Feature importance analysis completed,PASS
+Final model saved,PENDING
+Manuscript reporting tables generated,PENDING
+Nested-CV source values independently verified,REVIEW

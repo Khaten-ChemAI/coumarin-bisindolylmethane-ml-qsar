@@ -23,3 +23,6 @@ data/processed/
 .DS_Store
 .vscode/
 .idea/
+
+# Include the final QSAR model in this private repository
+!results/models/*.joblib
