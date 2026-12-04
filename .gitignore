@@ -26,3 +26,7 @@ data/processed/
 
 # Include the final QSAR model in this private repository
 !results/models/*.joblib
+
+# Local experimental source data
+notebooks/Synthesized Compounds For Anti-Diabetic.xlsx
+notebooks/external_test_final.csv
