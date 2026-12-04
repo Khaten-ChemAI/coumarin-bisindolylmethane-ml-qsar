@@ -86,3 +86,22 @@ coumarin-qsar-ml/
 └── .gitignore
 
 
+
+---
+
+## Authors and Affiliations
+
+**Khatendra T. Reang¹, Saurav D. Sattarker², Delicia Avilla Barretto², Katharigatta N. Venugopala³˒⁴, Susanta K. Nayak¹***
+
+### Affiliations
+
+¹ Department of Chemistry, Visvesvaraya National Institute of Technology (VNIT), Nagpur 440010, Maharashtra, India.
+
+² School of Chemical Sciences, Goa University, Taleigao plateau, Panaji 403206, Goa, India.
+
+³ Department of Pharmaceutical Sciences, College of Clinical Pharmacy, King Faisal University, Al-Asha 31982, Kingdom of Saudi Arabia.
+
+⁴ Department of Biotechnology and Food Science, Faculty of Applied Sciences, Durban University of Technology, Durban 4000, South Africa.
+
+*Corresponding author: Susanta K. Nayak.
+
