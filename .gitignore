@@ -30,3 +30,7 @@ data/processed/
 # Local experimental source data
 notebooks/Synthesized Compounds For Anti-Diabetic.xlsx
 notebooks/external_test_final.csv
+
+# Explicitly include project source datasets
+!data/raw/CHEMBL4357_RAW.csv
+!data/raw/Synthesized Compounds For Anti-Diabetic.xlsx
