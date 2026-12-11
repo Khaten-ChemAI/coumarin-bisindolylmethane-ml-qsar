@@ -73,7 +73,7 @@ The workflow is implemented in Python and uses cheminformatics and machine-learn
 
 ## Authors and affiliations
 
-**Khatendra T. Reang**<sup>1</sup>, **Saurav D. Sattarker**<sup>2</sup>, **Delicia Avilla Barretto**<sup>2</sup>, **Katharigatta N. Venugopala**<sup>3,4</sup>, and **Susanta K. Nayak**<sup>1,\*</sup>
+**Khatendra T. Reang**<sup>1</sup>, **Saurav D. Sattarker**<sup>2</sup>, **Delicia Avilla Barretto**<sup>2</sup>, **Katharigatta N. Venugopala**<sup>3,4</sup>,\*</sup> and **Susanta K. Nayak**<sup>1,\*</sup>
 
 <sup>1</sup> Department of Chemistry, Visvesvaraya National Institute of Technology (VNIT), Nagpur 440010, Maharashtra, India.
 
@@ -83,7 +83,7 @@ The workflow is implemented in Python and uses cheminformatics and machine-learn
 
 <sup>4</sup> Department of Biotechnology and Food Science, Faculty of Applied Sciences, Durban University of Technology, Durban 4000, South Africa.
 
-<sup>\*</sup> Corresponding author: Susanta K. Nayak.
+<sup>\*</sup> Corresponding author: Katharigatta N. Venugopala and Susanta K. Nayak.
 
 ## Data and code availability
 
